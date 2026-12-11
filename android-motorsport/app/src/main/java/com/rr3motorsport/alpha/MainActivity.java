@@ -323,8 +323,10 @@ public class MainActivity extends Activity {
     }
 
     private LinearLayout.LayoutParams bottom(int margin) {
-        return new LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dp(margin);
+        return params;
     }
 
     private int dp(int value) {
