@@ -2724,7 +2724,10 @@ class Server:
         for i, a in enumerate(room.players):
             players.append(self.player(a, i, {uid for _, _, uid in players}))
         classes = None
-        if self.classes is not None and not room.private and not room.detached:     # v0.35 (#327)
+        # v0.35 (#327); RR3 Motorsport: custom rooms are private MP rooms,
+        # but a custom room may carry a multiclass OMP schedule. Its patched
+        # client needs the class number in roster bit 11 just like a public room.
+        if self.classes is not None and (not room.private or room.custom is not None) and not room.detached:
             classes, names = self.classes.of([car for _, car, _ in players])
             if classes is not None and msg == MSG_LOBBY_SETTINGS:
                 print(f"[----] OMP room classes (bit 11): "
