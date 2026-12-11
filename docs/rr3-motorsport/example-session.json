@@ -1,0 +1,30 @@
+{
+  "name": "RR3 Motorsport Test Event",
+  "track": null,
+  "private": true,
+  "max_players": 22,
+  "classes": {
+    "Hypercar": { "enabled": true, "cars": [] },
+    "LMP2": { "enabled": true, "cars": [] },
+    "GT3": { "enabled": true, "cars": [] }
+  },
+  "qualifying": {
+    "mode": "time",
+    "duration_seconds": 900
+  },
+  "race": {
+    "mode": "laps",
+    "laps": 30,
+    "duration_seconds": null
+  },
+  "grid": {
+    "class_order": ["Hypercar", "LMP2", "GT3"],
+    "sort_within_class": "best_valid_lap_ascending",
+    "no_time": "after_timed_drivers_in_same_class"
+  },
+  "session": {
+    "same_room": true,
+    "automatic_grid": true,
+    "automatic_start": true
+  }
+}
