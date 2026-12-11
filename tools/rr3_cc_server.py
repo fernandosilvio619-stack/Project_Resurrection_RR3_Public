@@ -15002,12 +15002,16 @@ def answer_for(body, times, ghosts=None, host="", schedule=None, plain=None, ip=
     if schedule and 10536 in counts:
         now = int(time.time())
         league, races = 1, 0
+        custom_group = None
         if member and member != NO_MEMBER:      # v5.48 (#264): the member's league; v6.57: its group's
             races = OMP_STORE[0].races_finished(dmember)
             follow = OMP_INVITES[0].follow(member, now) if member < GUEST_VALUE else None     # v6.52
             what = "invite room"
             if follow is None and CUSTOM_ROOMS[0] is not None and member < GUEST_VALUE:
                 follow, what = CUSTOM_ROOMS[0].follow(member, now), "custom room"    # v6.80 (#1109)
+                if follow and CUSTOM_ROOMS[0].admin is not None:
+                    entry = CUSTOM_ROOMS[0].admin.get(follow[1])
+                    custom_group = entry.get("cars") if entry else None
             league = OMP_LEAGUES[0].serve(dmember, races, now, follow[0] if follow else None)
             if follow and league == follow[0] and league != OMP_LEAGUES[0].league_for(dmember, races):
                 names += f" (league {league} ({what} {follow[1]}))"
